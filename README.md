@@ -73,6 +73,7 @@ Bu araçlar aşağıdaki süreçlerde yardımcı olarak kullanılmıştır:
 **Kullanılan araçlar:**
 - Google Gemini
 - Antigravity
+- ChatGPT
 
 Yapay zekâ araçları geliştirme sürecini desteklemek amacıyla kullanılmıştır. Teknik kararlar, entegrasyonlar ve test süreçleri proje geliştirme çalışmalarının bir parçası olarak yürütülmüştür.
 
