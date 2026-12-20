@@ -1,0 +1,15 @@
+# Minimal Supabase local configuration reference for TIME GUESS.
+# Ensure Anonymous Sign-Ins are enabled in your Supabase project:
+# Dashboard -> Authentication -> Sign In / Providers -> Anonymous Sign-Ins (ON)
+
+project_id = "time-guess"
+
+[api]
+enabled = true
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[auth]
+enabled = true
+enable_anonymous_sign_ins = true

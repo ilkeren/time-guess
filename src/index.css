@@ -1,0 +1,678 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand Palette — Cobalt Wing & Warm Coral on Deep Navy */
+  --color-cobalt: #0057FF;
+  --color-cobalt-hover: #1A6BFF;
+  --color-cobalt-active: #0046D1;
+  --color-cobalt-text: #7FB0FF; /* ≥6.5:1 on dark Liquid Glass */
+  --color-coral: #FF6B4A;
+  --color-coral-hover: #FF7D60;
+  --color-coral-active: #E05334;
+  --color-coral-text: #FF947A;  /* ≥6.5:1 on dark Liquid Glass */
+
+  /* Supporting Dark & Light Palette */
+  --color-navy: #111B36;
+  --color-dark-blue: #17284B;
+  --color-off-white: #F5F7FC;
+  --color-white: #FFFFFF;
+  --color-soft-blue: #E8EFFF;
+  --color-soft-coral: #FFF0EB;
+
+  /* Centralized Semantic Design Tokens (WCAG 2.2 AA Contrast Verified) */
+  --color-background: #111B36;
+  --color-surface: rgba(23, 40, 75, 0.56);
+  --color-surface-secondary: rgba(0, 87, 255, 0.16);
+  --color-surface-coral: rgba(255, 107, 74, 0.14);
+  --color-surface-dark: #111B36;
+  --color-surface-dark-elevated: #17284B;
+
+  --color-accent: #0057FF;
+  --color-accent-secondary: #FF6B4A;
+  --color-text-primary: #F5F7FC;
+  --color-text-secondary: #C8D6F4; /* ~10:1 on dark glass */
+  --color-text-muted: #9EB4E0;     /* ~6.9:1 on dark glass */
+
+  /* High-Contrast Semantic Status Tokens on Dark Liquid Glass */
+  --color-success: #6EE7B7;
+  --color-success-solid: #127A4E;
+  --color-danger: #FCA5A5;
+  --color-danger-solid: #C62828;
+  --color-warning: #FCD34D;
+
+  /* Liquid Glass Surface Tokens */
+  --glass-blur: 20px;
+  --glass-orb-blur: 76px;
+  --glass-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.10) 0%,
+    rgba(23, 40, 75, 0.56) 42%,
+    rgba(17, 27, 54, 0.72) 100%
+  );
+  --glass-border: rgba(232, 239, 255, 0.18);
+  --glass-border-hover: rgba(232, 239, 255, 0.30);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(8, 14, 30, 0.34);
+  --glass-shadow: 0 18px 42px rgba(5, 10, 24, 0.42), 0 4px 14px rgba(5, 10, 24, 0.28);
+  --glass-shadow-hover: 0 24px 50px rgba(5, 10, 24, 0.50), 0 6px 18px rgba(0, 87, 255, 0.18);
+
+  /* Coordinated Three-Font Typography System */
+  --font-display: "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Typography Scale Tokens */
+  --text-hero: clamp(2.6rem, 5.5vw, 4.25rem);
+  --text-timer: clamp(4.25rem, 14vw, 8rem);
+  --text-code: clamp(2.15rem, 5.5vw, 3.5rem);
+
+  /* Spacing & Radius Tokens */
+  --space-container-max: 1280px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+
+  /* Action Shadows */
+  --shadow-cobalt: 0 10px 26px rgba(0, 87, 255, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  --shadow-coral: 0 10px 26px rgba(255, 107, 74, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  --shadow-navy: 0 18px 40px rgba(5, 10, 24, 0.44);
+
+  /* Motion Timing & Easing Tokens (Strictly decoupled from server gameplay timing) */
+  --duration-fast: 140ms;
+  --duration-normal: 260ms;
+  --duration-reveal: 380ms;
+  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-press: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.2, 1.18, 0.38, 1);
+}
+
+@media (max-width: 767px) {
+  :root {
+    --glass-blur: 12px;
+    --glass-orb-blur: 48px;
+  }
+}
+
+@theme {
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-secondary: var(--color-surface-secondary);
+  --color-accent: var(--color-accent);
+  --color-accent-secondary: var(--color-accent-secondary);
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-muted: var(--color-text-muted);
+
+  --color-cobalt: #0057FF;
+  --color-coral: #FF6B4A;
+  --color-navy: #111B36;
+  --color-dark-blue: #17284B;
+  --color-off-white: #F5F7FC;
+  --color-soft-blue: #E8EFFF;
+  --color-soft-coral: #FFF0EB;
+
+  --font-display: var(--font-display);
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100dvh;
+    background-color: var(--color-navy);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2.5px solid #7FB0FF;
+    outline-offset: 2px;
+  }
+}
+
+/* Typography Utilities */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Liquid Glass Material Utilities */
+.lg-glass {
+  background: var(--glass-bg);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  color: var(--color-text-primary);
+}
+
+.lg-glass-interactive {
+  transition:
+    transform 220ms var(--ease-out-smooth),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.lg-glass-interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--glass-border-hover);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 rgba(8, 14, 30, 0.34),
+    var(--glass-shadow-hover);
+}
+
+.lg-glass-blue {
+  background: linear-gradient(
+    145deg,
+    rgba(0, 87, 255, 0.22) 0%,
+    rgba(19, 44, 96, 0.60) 100%
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  border: 1px solid rgba(127, 176, 255, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(190, 216, 255, 0.28),
+    inset 0 -1px 0 rgba(6, 16, 40, 0.35),
+    var(--glass-shadow);
+  color: var(--color-text-primary);
+}
+
+.lg-glass-coral {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 107, 74, 0.18) 0%,
+    rgba(42, 32, 62, 0.60) 100%
+  );
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  border: 1px solid rgba(255, 148, 122, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 200, 186, 0.26),
+    inset 0 -1px 0 rgba(18, 10, 28, 0.38),
+    var(--glass-shadow);
+  color: var(--color-text-primary);
+}
+
+/* Nested well — deliberately skips nested backdrop-filter to avoid mobile GPU overdraw */
+.lg-glass-inset {
+  background: rgba(10, 17, 36, 0.54);
+  border: 1px solid rgba(232, 239, 255, 0.13);
+  box-shadow:
+    inset 0 2px 6px rgba(4, 8, 20, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: var(--color-text-primary);
+}
+
+.lg-glass-header {
+  background: rgba(17, 27, 54, 0.64);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  backdrop-filter: blur(18px) saturate(140%);
+  border-bottom: 1px solid rgba(232, 239, 255, 0.14);
+  box-shadow: 0 8px 28px rgba(5, 10, 24, 0.28);
+}
+
+.lg-glass-modal {
+  background: linear-gradient(
+    155deg,
+    rgba(30, 48, 88, 0.90) 0%,
+    rgba(17, 27, 54, 0.94) 100%
+  );
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(232, 239, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 28px 64px rgba(4, 8, 22, 0.62);
+  color: var(--color-text-primary);
+}
+
+/* Ambient Animated Background Layer (GPU-only transform, zero repaint isolation) */
+.lg-orb-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  transform: translateZ(0);
+  background:
+    radial-gradient(120% 90% at 15% 0%, #192B54 0%, #111B36 52%, #0C1429 100%);
+}
+
+.lg-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(var(--glass-orb-blur));
+  will-change: transform;
+  transition: opacity 420ms var(--ease-out-smooth);
+}
+
+.lg-orb-cobalt {
+  width: min(56vw, 680px);
+  height: min(56vw, 680px);
+  top: -16%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(0, 87, 255, 0.56) 0%, rgba(0, 87, 255, 0.14) 52%, rgba(0, 87, 255, 0) 74%);
+  animation: orbDriftA 24s ease-in-out infinite alternate;
+}
+
+.lg-orb-coral {
+  width: min(50vw, 600px);
+  height: min(50vw, 600px);
+  bottom: -18%;
+  right: -10%;
+  background: radial-gradient(circle, rgba(255, 107, 74, 0.44) 0%, rgba(255, 107, 74, 0.12) 52%, rgba(255, 107, 74, 0) 74%);
+  animation: orbDriftB 28s ease-in-out infinite alternate;
+}
+
+.lg-orb-accent {
+  width: min(38vw, 440px);
+  height: min(38vw, 440px);
+  top: 38%;
+  right: 22%;
+  background: radial-gradient(circle, rgba(0, 87, 255, 0.30) 0%, rgba(255, 107, 74, 0.12) 55%, rgba(17, 27, 54, 0) 76%);
+  animation: orbDriftC 32s ease-in-out infinite alternate;
+}
+
+.lg-orb-paused {
+  animation-play-state: paused !important;
+  opacity: 0.42;
+}
+
+@keyframes orbDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(10vw, 8vh, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(4vw, 18vh, 0) scale(0.96);
+  }
+}
+
+@keyframes orbDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-11vw, -7vh, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-5vw, -16vh, 0) scale(0.94);
+  }
+}
+
+@keyframes orbDriftC {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+  }
+  50% {
+    transform: translate3d(-8vw, 6vh, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(6vw, -8vh, 0) scale(1);
+  }
+}
+
+/* Safe-Area Helpers (Portrait + Landscape Notches) */
+.pt-safe {
+  padding-top: max(0.75rem, env(safe-area-inset-top));
+}
+
+.pb-safe {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.px-safe {
+  padding-left: max(1rem, env(safe-area-inset-left));
+  padding-right: max(1rem, env(safe-area-inset-right));
+}
+
+/* GPU-Composited UI Motion System (transform + opacity only) */
+@keyframes screenEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes brandEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heroReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes surfaceEnter {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes listItemEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes roomCodeReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes countPop {
+  0% {
+    opacity: 0.6;
+    transform: scale(0.86);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes digitTick {
+  from {
+    opacity: 0;
+    transform: scale(0.84) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes targetReveal {
+  from {
+    opacity: 0;
+    transform: scale(0.91) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes phaseShift {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes winnerReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scorePop {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.88);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes diffEnter {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes submitConfirm {
+  0% {
+    opacity: 0.78;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropEnter {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Decorative Landing-Only Motion (Never used in Gameplay) */
+@keyframes chronoSweep {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes tickBar {
+  0% {
+    transform: scaleX(1);
+  }
+  62% {
+    transform: scaleX(0.18);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.anim-screen-enter {
+  animation: screenEnter var(--duration-normal) var(--ease-out-smooth) both;
+}
+
+.anim-brand-enter {
+  animation: brandEnter var(--duration-reveal) var(--ease-settle) both;
+}
+
+.anim-hero-reveal {
+  animation: heroReveal var(--duration-reveal) var(--ease-settle) both;
+  animation-delay: calc(var(--stagger, 0) * 65ms);
+}
+
+.anim-surface-enter {
+  animation: surfaceEnter var(--duration-reveal) var(--ease-out-smooth) both;
+  animation-delay: calc(var(--stagger, 0) * 55ms);
+}
+
+.anim-list-item {
+  animation: listItemEnter var(--duration-normal) var(--ease-out-smooth) both;
+  animation-delay: calc(var(--stagger, 0) * 45ms);
+}
+
+.anim-room-code {
+  animation: roomCodeReveal 360ms var(--ease-settle) both;
+}
+
+.anim-count-pop {
+  animation: countPop 240ms var(--ease-spring) both;
+}
+
+.anim-digit-tick {
+  animation: digitTick 220ms var(--ease-settle) both;
+}
+
+.anim-target-reveal {
+  animation: targetReveal 240ms var(--ease-settle) both;
+}
+
+.anim-phase-shift {
+  animation: phaseShift 220ms var(--ease-out-smooth) both;
+}
+
+.anim-winner-reveal {
+  animation: winnerReveal 380ms var(--ease-settle) both;
+}
+
+.anim-score-pop {
+  animation: scorePop 320ms var(--ease-spring) both;
+}
+
+.anim-diff-enter {
+  animation: diffEnter 260ms var(--ease-out-smooth) both;
+  animation-delay: calc(var(--stagger, 0) * 45ms + 70ms);
+}
+
+.anim-submit-confirm {
+  animation: submitConfirm 210ms var(--ease-settle) both;
+}
+
+.anim-modal-enter {
+  animation: modalEnter 260ms var(--ease-settle) both;
+}
+
+.anim-backdrop-enter {
+  animation: backdropEnter 200ms ease-out both;
+}
+
+.anim-chrono-sweep {
+  animation: chronoSweep 16s linear infinite;
+}
+
+.anim-tick-bar {
+  transform-origin: left center;
+  animation: tickBar 5.6s var(--ease-out-smooth) infinite;
+}
+
+/* Compact spacing for short mobile landscape viewports */
+@media (max-height: 500px) and (orientation: landscape) {
+  .landscape-compact-stage {
+    gap: 0.75rem;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+
+  .landscape-compact-trigger {
+    height: 4.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-orb,
+  .anim-screen-enter,
+  .anim-brand-enter,
+  .anim-hero-reveal,
+  .anim-surface-enter,
+  .anim-list-item,
+  .anim-room-code,
+  .anim-count-pop,
+  .anim-digit-tick,
+  .anim-target-reveal,
+  .anim-phase-shift,
+  .anim-winner-reveal,
+  .anim-score-pop,
+  .anim-diff-enter,
+  .anim-submit-confirm,
+  .anim-modal-enter,
+  .anim-backdrop-enter,
+  .anim-chrono-sweep,
+  .anim-tick-bar {
+    animation: none !important;
+  }
+
+  .lg-glass-interactive:hover {
+    transform: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
