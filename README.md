@@ -1,4 +1,4 @@
-⏱️ TIME GUESS
+⏱️ ## TIME GUESS
 
 **Zaman algını test et, diğer oyuncularla yarış.**
 
